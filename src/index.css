@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --background: 0 0% 100%; --foreground: 160 10% 12%; --card: 0 0% 100%; --card-foreground: 160 10% 12%; --popover: 0 0% 100%; --popover-foreground: 160 10% 12%; --primary: 151 43% 25%; --primary-foreground: 0 0% 100%; --secondary: 145 22% 94%; --secondary-foreground: 151 43% 25%; --muted: 145 12% 96%; --muted-foreground: 150 5% 43%; --accent: 145 22% 94%; --accent-foreground: 151 43% 25%; --destructive: 0 84% 60%; --destructive-foreground: 0 0% 100%; --border: 145 10% 88%; --input: 145 10% 88%; --ring: 151 43% 25%; --radius: .5rem; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: #17231d; font-family: 'DM Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; }
+#root { min-height: 100vh; }
+
+/* Responsive foundation: prevent horizontal overflow and keep interactive media inside the viewport. */
+html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+img, video, iframe, canvas, svg { max-width: 100%; }
+canvas { display: block; }
+@media (max-width: 767px) {
+  body { font-size: 15px; }
+  #root { width: 100%; overflow-x: clip; }
+  section { scroll-margin-top: 88px; }
+  input, select, textarea, button { max-width: 100%; }
+  .iphone-viewer-shell { min-height: 300px; border-radius: 18px; overflow: hidden; }
+  .iphone-viewer { height: 290px !important; min-height: 290px; touch-action: pan-y; }
+  .iphone-viewer canvas { width: 100% !important; height: 100% !important; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .iphone-viewer { min-height: 380px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Milestone 28: product pages use clean, static presentation rather than 3D motion. */
+.tablet-device,.tablet-pencil,.watch-float,.watch-orbit,.watch-pulse,.audio-headphones,.rr-macbook-scene,.rr-screen-hinge,.rr-laptop-stage,.ip-model-stage,.product-experience-3d,.category-product-studio { animation: none !important; transform: none !important; }
+
+/* Homepage hero follows the approved two-column desktop composition: copy left, offer artwork right. */
+.rr-site .rr-hero.rr-hero-text-only{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:clamp(28px,5vw,82px);padding:clamp(52px,6vw,90px) clamp(22px,7vw,126px) 48px;background:#fff}
+.rr-site .rr-hero-text-only .rr-hero-copy{max-width:690px;padding:0;min-width:0}
+.rr-site .rr-hero-text-only h1{max-width:700px;font-size:clamp(52px,5.6vw,98px);line-height:.99;letter-spacing:-.075em;margin:0}
+.rr-site .rr-hero-text-only h1 em{font-style:normal;color:#286348}
+.rr-site .rr-hero-text-only .rr-hero-intro{display:block;max-width:540px;font-size:clamp(14px,1.05vw,17px);line-height:1.85;margin:30px 0 34px;color:#7b8580}
+.rr-site .rr-hero-text-only .rr-hero-proof{margin-top:48px}
+.rr-site .rr-hero-text-only .rr-hero-bottom{display:none}
+.rr-site .rr-home-hero-art{width:100%;max-width:760px;margin:0;justify-self:end}
+.rr-site .rr-home-hero-art img{display:block;width:100%;height:auto;max-height:650px;object-fit:contain;margin:0 auto}
+.rr-site .rr-categories{padding-top:56px}
+.rr-site .rr-after-quote-visual{padding:70px 22px 20px;background:#fff}
+.rr-site .rr-after-quote-visual .rr-hero-visual{height:clamp(230px,34vw,430px);max-width:900px;margin:0 auto}
+.rr-site .rr-after-quote-visual .rr-hero-image-wrap{height:100%;width:min(80%,620px)}
+.rr-site .rr-after-quote-visual .rr-hero-orbit{max-width:90vw;max-height:90vw}
+.rr-site #get-quote{scroll-margin-top:96px}
+.rr-site .rr-early-quote-form{scroll-margin-top:96px}
+@media(max-width:760px){.rr-site .rr-hero.rr-hero-text-only{display:flex;flex-direction:column;align-items:stretch;gap:22px;padding:42px 22px 34px}.rr-site .rr-hero-text-only .rr-hero-copy{max-width:none}.rr-site .rr-hero-text-only h1{font-size:clamp(46px,12vw,66px);line-height:1}.rr-site .rr-hero-text-only .rr-hero-intro{font-size:13px;line-height:1.75;margin:20px 0 23px;max-width:600px}.rr-site .rr-hero-text-only .rr-hero-actions{gap:12px}.rr-site .rr-hero-text-only .rr-hero-proof{margin-top:25px}.rr-site .rr-home-hero-art{width:100%;max-width:600px;margin:0 auto}.rr-site .rr-home-hero-art img{max-height:none}.rr-site .rr-categories{padding-top:32px}.rr-site .rr-after-quote-visual{padding:42px 18px 12px}.rr-site .rr-after-quote-visual .rr-hero-visual{height:240px}.rr-site #get-quote{scroll-margin-top:84px}.rr-site .rr-early-quote-form{scroll-margin-top:84px}}
+
+/* Keep the offer comparison artwork below the device grid and quote form. */
+.rr-site .rr-after-quote-comparison-image{display:block;width:min(100%,1000px);height:auto;max-height:520px;object-fit:contain;margin:0 auto}
+
+/* Homepage content order: comparison artwork stays with the top headline; the two supporting text panels follow devices and quote. */
+.rr-site .rr-home-hero-art{width:100%;max-width:760px;margin:0;justify-self:end;}
+.rr-site .rr-home-hero-art img{display:block;width:100%;height:auto;max-height:650px;object-fit:contain;margin:0 auto;}
+.rr-site .rr-home-support-copy{padding:clamp(48px,7vw,92px) clamp(22px,7vw,100px);display:grid;gap:clamp(32px,5vw,64px);background:#fff;}
+.rr-site .rr-home-support-main{max-width:1040px;margin:0 auto;width:100%;}
+.rr-site .rr-home-support-main h2{font-size:clamp(38px,5.8vw,72px);line-height:1.04;letter-spacing:-.055em;margin:20px 0 24px;color:#17231d;}
+.rr-site .rr-home-support-main h2 em{font-style:normal;color:#286348;}
+.rr-site .rr-home-support-main p{max-width:760px;color:#7b8580;font-size:clamp(15px,1.3vw,18px);line-height:1.9;}
+.rr-site .rr-home-support-seo{max-width:1040px;width:100%;margin:0 auto;padding:clamp(28px,4vw,48px);border:1px solid #dfe5df;background:#f7f9f6;}
+.rr-site .rr-home-support-seo h3{font-size:clamp(28px,3.2vw,44px);line-height:1.12;letter-spacing:-.04em;margin:24px 0;color:#17231d;max-width:720px;}
+.rr-site .rr-home-support-seo p{font-size:clamp(15px,1.3vw,18px);line-height:1.95;color:#78827c;margin:18px 0 0;}
+.rr-site .rr-home-support-seo a{color:#285d43;font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+@media(max-width:760px){.rr-site .rr-home-hero-art{margin:0 auto}.rr-site .rr-home-hero-art img{max-height:none}.rr-site .rr-home-support-copy{padding:42px 22px;gap:30px}.rr-site .rr-home-support-main h2{font-size:clamp(36px,9vw,48px)}.rr-site .rr-home-support-seo{padding:26px 22px}.rr-site .rr-home-support-seo h3{font-size:32px}}
